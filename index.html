@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pocket Mind — Privacy Policy</title>
+  <meta name="description" content="Official Privacy Policy for Pocket Mind, an offline-first private AI chat application for Android." />
+  <meta property="og:title" content="Pocket Mind — Privacy Policy" />
+  <meta property="og:description" content="Zero accounts. Zero ads. Zero telemetry. Learn how Pocket Mind processes AI chats, local documents, voice audio, and optional web searches." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <path d="M12 2.5L14.4 9.6L21.5 12L14.4 14.4L12 21.5L9.6 14.4L2.5 12L9.6 9.6L12 2.5Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">Pocket Mind</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#on-device">On-Device</a>
+        <a href="#optional-network">Web & Downloads</a>
+        <a href="#permissions">Permissions</a>
+        <a href="#play-safety">Data Safety</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">
+        <span id="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="badge-row">
+        <span class="pill accent">Privacy Policy</span>
+        <span class="pill mono">com.pocketmind.app</span>
+        <span class="pill">Effective: December 18, 2026</span>
+      </div>
+      <h1>Your conversations stay on your phone.</h1>
+      <p class="lead">
+        <strong>Pocket Mind</strong> is an offline-first on-device AI assistant. There are no user accounts, no advertising SDKs, no crash analytics trackers, and no developer servers collecting your messages, files, or voice audio.
+      </p>
+
+      <div class="summary-grid" role="list" aria-label="Privacy highlights">
+        <article class="summary-card" role="listitem">
+          <div class="card-kicker">Zero Accounts</div>
+          <h2>No sign-up or cloud sync</h2>
+          <p>Chats, prompts, preferences, and notes remain exclusively inside private app storage on your Android device.</p>
+        </article>
+        <article class="summary-card" role="listitem">
+          <div class="card-kicker">Zero Telemetry</div>
+          <h2>No ads or analytics SDKs</h2>
+          <p>Pocket Mind contains zero behavioral tracking, third-party ad networks, or background usage profiling.</p>
+        </article>
+        <article class="summary-card" role="listitem">
+          <div class="card-kicker">You Control Network</div>
+          <h2>Strict Offline Mode</h2>
+          <p>When Offline Mode is switched on, Pocket Mind disables Web Search and model downloads completely at the core layer.</p>
+        </article>
+      </div>
+    </section>
+
+    <article class="policy-card">
+      <section id="overview">
+        <h2>1. Scope &amp; Overview</h2>
+        <p>
+          This Privacy Policy explains how <strong>Pocket Mind</strong> (<code>com.pocketmind.app</code>), published by independent developer <strong>jaycode0101</strong>, handles information when you use the mobile application.
+        </p>
+        <p>
+          Because AI models (LiteRT-LM and llama.cpp GGUF) and Retrieval-Augmented Generation (RAG) execute locally on your device CPU, GPU, or NPU, Pocket Mind does not operate a backend server to read, store, or train on your prompts.
+        </p>
+      </section>
+
+      <section id="on-device">
+        <h2>2. Data Processed Strictly On Your Device</h2>
+        <p>The following data is created and stored solely in your device's private sandboxed app directory (<code>pocket_mind.db</code> and app files):</p>
+        <ul>
+          <li><strong>Conversations &amp; Messages:</strong> Prompts, assistant replies, thinking traces, thumbs feedback, and local source citations remain in local SQLite storage.</li>
+          <li><strong>Imported Documents (RAG):</strong> PDF, Markdown, TXT, and DOCX files you import are chunked and embedded on-device into local <code>sqlite-vec</code> indexes. No document content is transmitted externally.</li>
+          <li><strong>Images &amp; Vision Attachments:</strong> Photos or camera captures attached for local Vision models are read locally for inference only and are never uploaded.</li>
+          <li><strong>Saved Notes &amp; Tools:</strong> Calculator evaluations, sandboxed script runs, summaries, and saved notes stay on your phone.</li>
+          <li><strong>Settings, API Keys &amp; Benchmarks:</strong> Your hardware benchmark scores, theme choices, downloaded AI/voice packs, and any optional search API key you supply remain locally stored until you clear them or uninstall the app.</li>
+        </ul>
+      </section>
+
+      <section id="optional-network">
+        <h2>3. Optional Online Requests (Only When You Initiate Them)</h2>
+        <p>Pocket Mind never makes silent background tracking calls. Network requests occur only in four user-initiated scenarios while <strong>Offline Mode</strong> is off:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>What Is Sent</th>
+                <th>Destination</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Optional Web Search</strong></td>
+                <td>Only the focused web search query string (never chat history, notes, or attached files)</td>
+                <td>The provider you select (Auto / DuckDuckGo / Wikipedia / SearXNG / Tavily / Brave / Google Custom Search / Custom URL)</td>
+              </tr>
+              <tr>
+                <td><strong>Model &amp; Voice Downloads</strong></td>
+                <td>Standard HTTPS file/range download request &amp; catalog metadata lookup</td>
+                <td>Hugging Face CDN (<code>huggingface.co</code>) or GitHub Releases (<code>github.com</code> / <code>k2-fsa/sherpa-onnx</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Custom Hugging Face / Model URLs</strong></td>
+                <td>Search keyword or pasted repo URL you type</td>
+                <td>Hugging Face Hub API or your specified HTTPS URL</td>
+              </tr>
+              <tr>
+                <td><strong>Model Brand Icons</strong></td>
+                <td>Organization homepage / favicon lookup cached locally on disk</td>
+                <td>Corresponding open-source model organization domain</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          <strong>Third-Party Policies:</strong> When you opt into Web Search or download models from external hosts, those external services receive standard HTTP metadata (such as your IP address and search query/download URL) under their respective privacy policies.
+        </p>
+      </section>
+
+      <section id="permissions">
+        <h2>4. Android Device Permissions Explained</h2>
+        <ul>
+          <li><code>RECORD_AUDIO</code> (Microphone): Requested at runtime only when you tap the voice microphone button. Audio is transcribed locally via downloaded <code>sherpa-onnx</code> speech models (Whisper, Parakeet, SenseVoice, Moonshine), or via Android's built-in speech recognizer fallback when offline packs are not selected.</li>
+          <li><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>: Used exclusively to fetch model weights, voice packs, optional live Web Search sources, and Hub catalog metadata while obeying your Wi-Fi-only preference.</li>
+          <li><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code> &amp; <code>POST_NOTIFICATIONS</code>: Keeps large model downloads and active on-device generation running reliably without OS termination while displaying a transparent notification.</li>
+          <li><code>WAKE_LOCK</code>: Prevents interrupted file writes while downloading multi-hundred-megabyte AI models with screen-off or background sync.</li>
+          <li><strong>Photos, Camera &amp; File Picker:</strong> Accessed solely through Android's privacy-preserving system pickers for the specific files or photos you explicitly select.</li>
+        </ul>
+      </section>
+
+      <section id="play-safety">
+        <h2>5. Google Play Data Safety Summary</h2>
+        <div class="safety-box">
+          <ul>
+            <li><strong>Data shared with third parties:</strong> None sold or shared for advertising or analytics. Only user-initiated search queries leave the device when Web Search is enabled.</li>
+            <li><strong>Data collected by developer:</strong> None. The developer has zero access to your chats, files, audio, or device identifiers.</li>
+            <li><strong>Security practices:</strong> Downloaded model files are verified via SHA-256 digests where available, and network calls enforce standard TLS/HTTPS transport.</li>
+            <li><strong>Data deletion:</strong> Delete individual chats, notes, documents, or downloaded models directly in-app at any time, or uninstall Pocket Mind to erase all local app storage immediately.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="children">
+        <h2>6. Children's Privacy</h2>
+        <p>
+          Pocket Mind does not knowingly collect personal data from children under 13 (or the minimum age applicable in your region), because the app requires no account registration and maintains no personal data servers.
+        </p>
+      </section>
+
+      <section id="changes">
+        <h2>7. Changes to This Policy</h2>
+        <p>
+          If Pocket Mind adds features that materially change how information is handled, this Privacy Policy will be updated on this page along with a revised effective date before the update is published on Google Play.
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2>8. Contact</h2>
+        <p>Questions about privacy, Play Store Data Safety, or open-source attributions can be sent directly to:</p>
+        <div class="contact-card">
+          <div><strong>Developer:</strong> jaycode0101</div>
+          <div><strong>Email:</strong> <a href="mailto:jayeshshewale112233@gmail.com">jayeshshewale112233@gmail.com</a></div>
+          <div><strong>Policy Repository:</strong> <a href="https://github.com/jaycode0101/Pocket-Mind--Privacy-Policy" target="_blank" rel="noopener noreferrer">github.com/jaycode0101/Pocket-Mind--Privacy-Policy</a></div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Pocket Mind · Offline-First On-Device AI</span>
+      <span>No accounts · No telemetry · Built for Android</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem('pm_policy_theme');
+      if (saved === 'dark' || saved === 'light') {
+        root.setAttribute('data-theme', saved);
+      }
+      const btn = document.getElementById('theme-toggle');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const current = root.getAttribute('data-theme') ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          const next = current === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('pm_policy_theme', next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
